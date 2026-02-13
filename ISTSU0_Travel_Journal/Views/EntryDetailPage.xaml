@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ISTSU0_Travel_Journal.Views.EntryDetailPage"
+    Title="New Entry">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Title" />
+            <Entry Text="{Binding Title}" />
+
+            <Label Text="Content" />
+            <Editor Text="{Binding Content}" HeightRequest="150" />
+
+            <!-- Photo preview -->
+            <Image Source="{Binding PhotoPath}" 
+                HeightRequest="200"
+                Aspect="AspectFill"
+                Margin="0,10" />
+
+            <!-- Take photo -->
+            <Button Text="Take Photo"
+                 Command="{Binding TakePhotoCommand}" />
+
+            <Button 
+             Text="Capture Location"
+             Command="{Binding CaptureLocationCommand}"
+             BackgroundColor="ForestGreen"
+             TextColor="White" />
+
+            <Button 
+             Text="Save Entry"
+             Command="{Binding SaveCommand}" />
+            <Button 
+             Text="Delete Entry"
+             Command="{Binding DeleteCommand}"
+             BackgroundColor="Red"
+             TextColor="White"
+             IsVisible="{Binding IsEditMode}" />
+            <!-- 
+         <Label Text="{Binding Latitude, StringFormat='Latitude: {0:F6}'}" />
+         <Label Text="{Binding Longitude, StringFormat='Longitude: {0:F6}'}" />
+         -->
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

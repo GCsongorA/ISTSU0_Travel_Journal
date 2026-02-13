@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ISTSU0_Travel_Journal.Views.EntryDetailPage"
+    Title="New Entry">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding AddCommand}" />
+        <ToolbarItem Text="Map" Command="{Binding MapCommand}" Priority="1" />
+    </ContentPage.ToolbarItems>
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+              Command="{Binding RefreshCommand}">
+        <CollectionView ItemsSource="{Binding Entries}"
+                     SelectionMode="Single"
+                     SelectedItem="{Binding SelectedEntry}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="10" 
+                         Padding="10" 
+                         StrokeThickness="1"
+                         Stroke="LightGray"
+                         BackgroundColor="White"
+                         StrokeShape="RoundRectangle 8"
+                         InputTransparent="True">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.2" Radius="4" Offset="2,2" />
+                        </Border.Shadow>
+                        <Label Text="{Binding Title}"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            InputTransparent="True" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>
